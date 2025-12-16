@@ -1,0 +1,49 @@
+<html lang="en">
+<body>
+        <h1>JavaScript</h1>
+        <div class="container">
+            <h1 id="title">this is title</h1>
+        </div>
+        <script>
+            {
+                var x;
+                x=3;
+                x=x+1;
+                console.log(x);
+            }
+            {
+                var a;
+                var b;
+                var c;
+                a=2;
+                b=3;
+                c=a*b;
+                console.log(c);
+            }
+            {
+                var p;
+                var q;
+                var r;
+                p=9;
+                q=4;
+                r=p-q;
+                console.log(r);
+            }
+            {
+                var l;
+                var m;
+                var n;
+                l=6;
+                m=2;
+                n=l/m;
+                console.log(n);
+            }
+            let titleElement = document.getElementById('title');
+            function changeTitle(title){
+                titleElement.innerHTML=title;
+            }
+            changeTitle("JavaScript Practice Task");
+            console.log(titleElement);
+        </script>
+</body>
+</html>

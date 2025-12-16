@@ -1,0 +1,56 @@
+<html lang="en">
+<head>
+    <title>calculator Javascript</title>
+</head>
+<body>
+    <h1>calculator Javascript </h1>
+    <div id="calculator">
+    </div>
+    <script>
+let displayNumbers=0;
+let container = document. getElementById("calculator");
+let count=0;
+let operators=['+','-','/','*'];
+let resultBox=document.createElement("input");
+var br=document.createElement("br");
+resultBox.type="text";
+resultBox.id="result";
+container.appendChild(resultBox);
+for(let i=9; i>=displayNumbers;i--){
+    let button = document.createElement("button");
+    var br = document.createElement("br");
+    button.innerText=i;
+    button.className="number";
+    button.style.color="black";
+    button.style.backgroundColor="silver";
+    button.addEventListener("click",function(){
+        resultBox.value += i;
+    });
+    if(count%3==0){
+        container.appendChild(br);
+    }
+    container.appendChild(button);
+    count++;
+}
+container.appendChild(br);
+for(let i=0; i<operators.length;i++){
+    let button=document.createElement("button");
+    button.innerText=operators[i];
+    button.addEventListener("click",function(){
+        let value=resultBox.value;
+        resultBox.value += operators[i];
+    });
+    container.appendChild(button);
+}
+{
+    let resultButton=document.createElement("button");
+    resultButton.innerText="=";
+    resultButton.addEventListener("click",function(){
+        let value=resultBox.value;
+        resultBox.value=eval(value);
+    });
+    container.appendChild(resultButton);
+}
+    </script>
+</body>
+</html>
